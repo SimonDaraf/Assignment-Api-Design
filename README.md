@@ -1,9 +1,5 @@
 # Holomovies - REST API
 
-# Links 
-- [Production url](https://cscloud6-189.lnu.se/holomovies/api/v1/)
-- [Dccumentation url](https://cscloud6-189.lnu.se/holomovies/api/v1/docs/)
-
 ## Description
 The holomovies api allows users to browse movies, actors and movie ratings. Authenticated users can also create, update and delete movies.
 The api also provides useful links with supported responses that can be used to further traverse to endpoints of interest.
