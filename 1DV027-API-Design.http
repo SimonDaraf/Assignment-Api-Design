@@ -1,0 +1,14 @@
+@_1DV027_API_Design_HostAddress = http://localhost:5020
+
+GET {{_1DV027_API_Design_HostAddress}}/movies/
+Accept: application/json
+
+###
+
+GET {{_1DV027_API_Design_HostAddress}}/actors/
+Accept: application/json
+
+###
+
+GET {{_1DV027_API_Design_HostAddress}}/ratings/
+Accept: application/json

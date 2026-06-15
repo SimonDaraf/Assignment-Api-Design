@@ -1,0 +1,1279 @@
+{
+	"info": {
+		"_postman_id": "6cfd0209-0ac3-41d6-a83e-a677564614de",
+		"name": "Holomovies - Api Test",
+		"description": "Used to test the Holomovies API for the 1DV027 API assignment.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "24939930"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Auth - Register User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(204);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"function randomString(length = 1) {\r",
+									"    let randomString = \"\";\r",
+									"    for (let i = 0; i < length; i++) {\r",
+									"        randomString += pm.variables.replaceIn(\"{{$randomAlphaNumeric}}\");\r",
+									"    }\r",
+									"\r",
+									"    return randomString;\r",
+									"}\r",
+									"\r",
+									"pm.environment.set(\"name\", randomString(10));\r",
+									"pm.environment.set(\"password\", randomString(10));"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"{{name}}\",\r\n    \"password\": \"{{password}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/user/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"user",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Auth - Register with existing information",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(400);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"{{name}}\",\r\n    \"password\": \"{{password}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/user/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"user",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Auth - Login User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"const res = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Token is returned\", () => {\r",
+									"    const regex = /^Bearer\\s+(.*)/;\r",
+									"    pm.expect(res.token).to.not.be.undefined;\r",
+									"})\r",
+									"\r",
+									"pm.environment.set(\"auth_token\", res.token)"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"{{name}}\",\r\n    \"password\": \"{{password}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/user/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"user",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Auth - Incorrect Credentials",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(401);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"{{name}}\",\r\n    \"password\": \"this will be incorrect\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/user/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"user",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Tests the authentication endpoints. This is registering a new user and loging in.",
+			"auth": {
+				"type": "noauth"
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Movies",
+			"item": [
+				{
+					"name": "Movies - Fetch Movies",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const res = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Status code is 200\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains default amount of entries: 10\", () => {\r",
+									"    pm.expect(res.movies.length).to.eql(10);\r",
+									"});\r",
+									"\r",
+									"pm.variables.set(\"rnd_movie_id\", res.movies[Math.floor(Math.random() * 10)].id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/movies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"movies"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Movies - Fetch With Pagination",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"pm.variables.set(\"rnd_per_page\", Math.floor(Math.random() * 20) + 1);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is .200\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"The returned array length is equal to perPage parameter\", () => {\r",
+									"    pm.expect(pm.response.json().movies.length).to.eql(pm.variables.get(\"rnd_per_page\"))\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/movies?page=10&perPage={{rnd_per_page}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"movies"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "10"
+								},
+								{
+									"key": "perPage",
+									"value": "{{rnd_per_page}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Movie - Fetch Movies With Invalid Parameters",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(400);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/movies?page=-1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"movies"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "-1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Movies - Fetch Specific Movie",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"const res = pm.response.json();\r",
+									"\r",
+									"pm.test(\"The correct movie has been fetched\", () => {\r",
+									"    pm.expect(res.id).to.eql(pm.variables.get(\"rnd_movie_id\"));\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/movies/{{rnd_movie_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"movies",
+								"{{rnd_movie_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Movies - Fetch Movie Ratings",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"const ratings = pm.response.json();\r",
+									"\r",
+									"for (const rating of ratings) {\r",
+									"    pm.test(\"Response is populated\", () => {\r",
+									"        pm.expect(rating.id).to.not.be.undefined;\r",
+									"        pm.expect(rating.movie_rating).to.not.be.undefined;\r",
+									"    });\r",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/movies/{{rnd_movie_id}}/ratings",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"movies",
+								"{{rnd_movie_id}}",
+								"ratings"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Movies - Incorrect Id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"status code is 404\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(404);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/movies/0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"movies",
+								"0"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Movies - Create Movie",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"function randomString(length = 1) {\r",
+									"    let randomString = \"\";\r",
+									"    for (let i = 0; i < length; i++) {\r",
+									"        randomString += pm.variables.replaceIn(\"{{$randomAlphaNumeric}}\");\r",
+									"    }\r",
+									"\r",
+									"    return randomString;\r",
+									"}\r",
+									"\r",
+									"pm.variables.set(\"created_movie_title\", randomString(10));\r",
+									"pm.variables.set(\"created_movie_desc\", randomString(20));\r",
+									"pm.variables.set(\"created_movie_genre\", randomString(5));\r",
+									"const date = new Date();\r",
+									"pm.variables.set(\"created_movie_date\", date);\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"console.log(pm.response);\r",
+									"\r",
+									"pm.test(\"Status code is 201\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(201);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Expect some response back\", () => {\r",
+									"    // Just to assure we don't try to access json() when undefined.\r",
+									"    pm.expect(pm.response.json()).to.not.be.undefined;\r",
+									"});\r",
+									"\r",
+									"const resMovie = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Movie fields are the same\", () => {\r",
+									"    pm.expect(resMovie.title).to.eql(pm.variables.get(\"created_movie_title\"));\r",
+									"    pm.expect(resMovie.description).to.eql(pm.variables.get(\"created_movie_desc\"));\r",
+									"    pm.expect(new Date(resMovie.release_date).toLocaleDateString('sv-SE')).to.eql(new Date(pm.variables.get(\"created_movie_date\")).toLocaleDateString('sv-SE'));\r",
+									"    pm.expect(resMovie.genres[0]).to.eql(pm.variables.get(\"created_movie_genre\"));\r",
+									"});\r",
+									"\r",
+									"pm.variables.set(\"created_movie_id\", resMovie.id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"{{created_movie_title}}\",\r\n    \"description\": \"{{created_movie_desc}}\",\r\n    \"release_date\": \"{{created_movie_date}}\",\r\n    \"genres\": [\r\n        \"{{created_movie_genre}}\"\r\n    ],\r\n    \"actors\": []\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/movies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"movies"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Movies - Create Movie No Authentication",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(401);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"{{created_movie_title}}\",\r\n    \"description\": \"{{created_movie_desc}}\",\r\n    \"release_date\": \"{{created_movie_date}}\",\r\n    \"genres\": [\r\n        \"{{created_movie_genre}}\"\r\n    ],\r\n    \"actors\": []\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/movies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"movies"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Movies - Modify Created Movie",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"function randomString(length = 1) {\r",
+									"    let randomString = \"\";\r",
+									"    for (let i = 0; i < length; i++) {\r",
+									"        randomString += pm.variables.replaceIn(\"{{$randomAlphaNumeric}}\");\r",
+									"    }\r",
+									"\r",
+									"    return randomString;\r",
+									"}\r",
+									"\r",
+									"pm.variables.set(\"created_movie_title\", randomString(10));\r",
+									"pm.variables.set(\"created_movie_desc\", randomString(20));\r",
+									"pm.variables.set(\"created_movie_genre\", randomString(5));\r",
+									"const date = new Date();\r",
+									"pm.variables.set(\"created_movie_date\", date);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(204);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"{{created_movie_title}}\",\r\n    \"description\": \"{{created_movie_desc}}\",\r\n    \"release_date\": \"{{created_movie_date}}\",\r\n    \"genres\": [\r\n        \"{{created_movie_genre}}\"\r\n    ],\r\n    \"actors\": []\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/movies/{{created_movie_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"movies",
+								"{{created_movie_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Movies - Verify PUT",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"const res = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Movie fields are the same\", () => {\r",
+									"    pm.expect(res.title).to.eql(pm.variables.get(\"created_movie_title\"));\r",
+									"    pm.expect(res.description).to.eql(pm.variables.get(\"created_movie_desc\"));\r",
+									"    pm.expect(new Date(res.release_date).toLocaleDateString('sv-SE')).to.eql(new Date(pm.variables.get(\"created_movie_date\")).toLocaleDateString('sv-SE'));\r",
+									"    pm.expect(res.genres[0]).to.eql(pm.variables.get(\"created_movie_genre\"));\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/movies/{{created_movie_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"movies",
+								"{{created_movie_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Movies - PUT No Auth",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(401);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"{{created_movie_title}}\",\r\n    \"description\": \"{{created_movie_desc}}\",\r\n    \"release_date\": \"{{created_movie_date}}\",\r\n    \"genres\": [\r\n        \"{{created_movie_genre}}\"\r\n    ],\r\n    \"actors\": []\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/movies/{{created_movie_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"movies",
+								"{{created_movie_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Movies - Delete Movie",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(204);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/movies/{{created_movie_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"movies",
+								"{{created_movie_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Movies - Confirm Deletion",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(404)\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/movies/{{created_movie_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"movies",
+								"{{created_movie_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Tests related to movies"
+		},
+		{
+			"name": "Actors",
+			"item": [
+				{
+					"name": "Actors - Fetch Actors",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"const res = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Response populated with default entry length\", () => {\r",
+									"    pm.expect(res.actors.length).to.eql(10);\r",
+									"});\r",
+									"\r",
+									"pm.variables.set(\"rnd_actor_id\", res.actors[Math.floor(Math.random() * 10)].id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/actors",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"actors"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Actors - Fetch Specific Actor",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"const res = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Response contains specified actor\", () => {\r",
+									"    pm.expect(res.id).to.eql(pm.variables.get(\"rnd_actor_id\"));\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/actors/{{rnd_actor_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"actors",
+								"{{rnd_actor_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Actors - Fetch Actors Movies",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"const res = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Check result is an array.\", () => {\r",
+									"    pm.expect(res.length).to.not.be.undefined;\r",
+									"\r",
+									"    if (res.length > 0) {\r",
+									"        for (const movie of res) {\r",
+									"            pm.expect(movie.id).to.not.be.undefined;\r",
+									"        }\r",
+									"    }\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/actors/{{rnd_actor_id}}/movies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"actors",
+								"{{rnd_actor_id}}",
+								"movies"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Actors - Fetch Actor With Pagination",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"pm.variables.set(\"rnd_per_page\", Math.floor(Math.random() * 20) + 1);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"const res = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Response is of right length\", () => {\r",
+									"    pm.expect(res.actors.length).to.eql(pm.variables.get(\"rnd_per_page\"));\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/actors?page=2&perPage={{rnd_per_page}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"actors"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "2"
+								},
+								{
+									"key": "perPage",
+									"value": "{{rnd_per_page}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Actors - Fetch Actor With Incorrect Pagination",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(400);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/actors?page=-1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"actors"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "-1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Tests related to actors"
+		},
+		{
+			"name": "Ratings",
+			"item": [
+				{
+					"name": "Ratings - Fetch Ratings",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"const res = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Response length is that of default value\", () => {\r",
+									"    pm.expect(res.ratings.length).to.eql(10);\r",
+									"});\r",
+									"\r",
+									"const rnd_id = res.ratings[Math.floor(Math.random() * res.ratings.length)].id;\r",
+									"\r",
+									"pm.variables.set(\"rnd_ratings_id\", rnd_id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/ratings",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ratings"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ratings - Fetch Specific Rating",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									"const res = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Response contains correct rating\", () => {\r",
+									"    pm.expect(res.id).to.eql(pm.variables.get(\"rnd_ratings_id\"));\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/ratings/{{rnd_ratings_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ratings",
+								"{{rnd_ratings_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Tests related to ratings"
+		},
+		{
+			"name": "Teardown",
+			"item": [
+				{
+					"name": "Teardown - Delete User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(204);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"{{name}}\",\r\n    \"password\": \"{{password}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"user"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Cleans up, mostly related to removing the user from the backend system."
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{auth_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "rnd_movie_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "rnd_actor_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "rnd_ratings_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "created_movie_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "created_movie_title",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "created_movie_desc",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "created_movie_genre",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "created_movie_date",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

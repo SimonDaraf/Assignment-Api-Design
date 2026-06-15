@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35312.102
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "1DV027-API-Design", "1DV027-API-Design.csproj", "{BFF53A39-0A55-492F-BC15-EEEA24F9E562}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BFF53A39-0A55-492F-BC15-EEEA24F9E562}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BFF53A39-0A55-492F-BC15-EEEA24F9E562}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BFF53A39-0A55-492F-BC15-EEEA24F9E562}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BFF53A39-0A55-492F-BC15-EEEA24F9E562}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {97A99905-A4D4-4F4D-A9FE-C8C8C10C5280}
+	EndGlobalSection
+EndGlobal

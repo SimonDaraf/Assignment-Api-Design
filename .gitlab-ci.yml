@@ -1,0 +1,10 @@
+stages:
+    - test
+pastman_tests:
+    stage: test
+    image: 
+        name: postman/newman
+        entrypoint: [""]
+    script:
+        - newman --version
+        - newman run Postman/holomovies_collection.json -e Postman/holomovies_environment.json
